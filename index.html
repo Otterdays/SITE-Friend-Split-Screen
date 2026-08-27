@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SplitScreen PC Hub</title>
+    <style>
+        :root {
+            --primary: #00bfff;
+            --bg: #121212;
+            --card: #1e1e1e;
+        }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #121212, #1a1a2e);
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(to right, #00bfff, #1e90ff);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: linear-gradient(transparent, var(--bg));
+        }
+        h1 {
+            margin: 0;
+            font-size: 3.5rem;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+        h2 {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 10px;
+            margin-top: 2.5rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .nav {
+            position: sticky;
+            top: 0;
+            background: rgba(18,18,18,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            padding: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        .nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        .nav a:hover {
+            color: var(--primary);
+        }
+        .section {
+            margin-bottom: 4rem;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #333;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,191,255,0.2);
+        }
+        .game-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .tag {
+            background: #2a2a2a;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid #444;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: var(--card);
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+        th {
+            background: #252525;
+            color: var(--primary);
+        }
+        footer {
+            background: #0a0a0a;
+            padding: 3rem 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .hero {
+            background: url('https://picsum.photos/id/1015/1200/600') center/cover no-repeat;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            background: #00ccff;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>SplitScreen PC Hub</h1>
+        <p style="font-size: 1.4rem; max-width: 700px; margin: 1rem auto 0;">Discover native split-screen games and powerful tools to unlock local multiplayer on PC</p>
+    </header>
+
+    <nav class="nav">
+        <ul>
+            <li><a href="#native">Native Split-Screen</a></li>
+            <li><a href="#tools">Tools &amp; Mods</a></li>
+            <li><a href="#popular">Popular Picks</a></li>
+            <li><a href="#tips">Setup Tips</a></li>
+            <li><a href="#resources">Resources</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h2 style="font-size: 2.8rem; margin: 0;">Play Together on One Screen</h2>
+            <p style="font-size: 1.3rem;">From couch co-op classics to modern masterpieces — and everything made possible with tools</p>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- Native Split-Screen Section -->
+        <section id="native" class="section">
+            <h2>Native Split-Screen PC Games</h2>
+            <p>These games officially support split-screen or shared-screen local multiplayer. Perfect for controllers on the couch!</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>It Takes Two</h3>
+                    <p>Gold standard for co-op storytelling. Dynamic split-screen that adapts to gameplay.</p>
+                    <span class="tag">2 Players • Adventure • Highly Recommended</span>
+                </div>
+                <div class="card">
+                    <h3>A Way Out</h3>
+                    <p>Exclusively co-op prison break adventure with seamless split-screen.</p>
+                    <span class="tag">2 Players • Narrative</span>
+                </div>
+                <div class="card">
+                    <h3>Borderlands Series</h3>
+                    <p>Loots, guns, and mayhem. Excellent split-screen support in most entries.</p>
+                    <span class="tag">2-4 Players • FPS • Loot Shooter</span>
+                </div>
+                <div class="card">
+                    <h3>Stardew Valley</h3>
+                    <p>Relaxed farming life with full local multiplayer support.</p>
+                    <span class="tag">1-4 Players • Simulation</span>
+                </div>
+                <div class="card">
+                    <h3>Project Zomboid</h3>
+                    <p>Intense zombie survival with local co-op.</p>
+                    <span class="tag">Multiplayer • Survival</span>
+                </div>
+                <div class="card">
+                    <h3>Unravel Two</h3>
+                    <p>Charming puzzle-platformer with beautiful co-op mechanics.</p>
+                    <span class="tag">2 Players • Platformer</span>
+                </div>
+                <div class="card">
+                    <h3>Overcooked! All You Can Eat</h3>
+                    <p>Chaotic kitchen co-op at its finest. Shout, cook, and laugh together in increasingly absurd kitchens.</p>
+                    <span class="tag">1-4 Players • Party • Family Friendly</span>
+                </div>
+                <div class="card">
+                    <h3>Cuphead</h3>
+                    <p>Gorgeous 1930s cartoon art style with brutally fun boss-fight co-op action.</p>
+                    <span class="tag">1-2 Players • Run and Gun • Challenging</span>
+                </div>
+                <div class="card">
+                    <h3>Moving Out 1 &amp; 2</h3>
+                    <p>Hilarious physics-based moving simulator. Carry couches, smash windows, and cause chaos.</p>
+                    <span class="tag">1-4 Players • Party • Physics</span>
+                </div>
+                <div class="card">
+                    <h3>Unrailed!</h3>
+                    <p>Cooperative track-building madness. Build railways across procedurally generated worlds before the train crashes.</p>
+                    <span class="tag">1-4 Players • Co-op • Strategy</span>
+                </div>
+                <div class="card">
+                    <h3>Boomerang Fu</h3>
+                    <p>Fast-paced arena combat with boomerangs. Simple to learn, incredibly fun with friends.</p>
+                    <span class="tag">2-4 Players • Arena • Party</span>
+                </div>
+                <div class="card">
+                    <h3>LEGO Games Series</h3>
+                    <p>Dozens of titles spanning Star Wars, Harry Potter, Marvel, and more. Perfect family co-op with humor and charm.</p>
+                    <span class="tag">2 Players • Adventure • Family</span>
+                </div>
+                <div class="card">
+                    <h3>Rocket League</h3>
+                    <p>Cars playing soccer — iconic split-screen competitive and casual multiplayer.</p>
+                    <span class="tag">2-4 Players • Sports • Competitive</span>
+                </div>
+                <div class="card">
+                    <h3>Broforce</h3>
+                    <p>Over-the-top action platformer with explosive co-op. Parody of 80s/90s action heroes at its best.</p>
+                    <span class="tag">1-4 Players • Action • Platformer</span>
+                </div>
+                <div class="card">
+                    <h3>Rayman Legends</h3>
+                    <p>One of the best platformers ever made, with outstanding local co-op and beautiful hand-drawn art.</p>
+                    <span class="tag">1-4 Players • Platformer • Family</span>
+                </div>
+                <div class="card">
+                    <h3>Guacamelee! 1 &amp; 2</h3>
+                    <p>Metroidvania brawler with vibrant Mexican folklore art and tight local co-op combat platforming.</p>
+                    <span class="tag">1-4 Players • Action • Metroidvania</span>
+                </div>
+                <div class="card">
+                    <h3>Streets of Rage 4</h3>
+                    <p>Modern revival of the classic beat 'em up. Buttery smooth combat, gorgeous hand-drawn art, and drop-in local co-op.</p>
+                    <span class="tag">1-4 Players • Beat 'em Up • Action</span>
+                </div>
+                <div class="card">
+                    <h3>Portal 2</h3>
+                    <p>Brilliant puzzle co-op campaign with shared-screen. One of the best couch co-op experiences ever made.</p>
+                    <span class="tag">2 Players • Puzzle • Classic</span>
+                </div>
+                <div class="card">
+                    <h3>Sackboy: A Big Adventure</h3>
+                    <p>Charming 3D platformer with up to 4-player local co-op. Stylish, creative, and perfect for families.</p>
+                    <span class="tag">1-4 Players • Platformer • Family</span>
+                </div>
+                <div class="card">
+                    <h3>Sonic &amp; All-Stars Racing Transformed</h3>
+                    <p>Up to 4-player split-screen kart racing with transforming vehicles. Strong controller support and great fun.</p>
+                    <span class="tag">2-4 Players • Racing • Split-Screen</span>
+                </div>
+                <div class="card">
+                    <h3>Split Fiction</h3>
+                    <p>From the makers of It Takes Two. Genre-shifting co-op adventure with dynamic split-screen across sci-fi and fantasy worlds.</p>
+                    <span class="tag">2 Players • Adventure • Co-op Story</span>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 3rem;">More Excellent Native Titles</h3>
+            <div class="game-list">
+                <span class="tag">Castle Crashers</span>
+                <span class="tag">Human Fall Flat</span>
+                <span class="tag">PlateUp!</span>
+                <span class="tag">Biped</span>
+                <span class="tag">Dysmantle</span>
+                <span class="tag">Left 4 Dead 2</span>
+                <span class="tag">Divinity: Original Sin 2 (local)</span>
+                <span class="tag">Trine Series</span>
+                <span class="tag">Kingdom Two Crowns</span>
+                <span class="tag">Horizon Chase Turbo</span>
+                <span class="tag">Resident Evil 5</span>
+                <span class="tag">Team Sonic Racing</span>
+                <span class="tag">Minecraft (with settings)</span>
+                <span class="tag">Overcooked! 2</span>
+                <span class="tag">Overcooked! All You Can Eat</span>
+                <span class="tag">Cuphead</span>
+                <span class="tag">Moving Out</span>
+                <span class="tag">Moving Out 2</span>
+                <span class="tag">Unrailed!</span>
+                <span class="tag">Boomerang Fu</span>
+                <span class="tag">Broforce</span>
+                <span class="tag">Rayman Legends</span>
+                <span class="tag">Ultimate Chicken Horse</span>
+                <span class="tag">Gang Beasts</span>
+                <span class="tag">Duck Game</span>
+                <span class="tag">SpeedRunners</span>
+                <span class="tag">Lethal League Blaze</span>
+                <span class="tag">Rocket League</span>
+                <span class="tag">Terraria</span>
+                <span class="tag">LEGO Star Wars: The Skywalker Saga</span>
+                <span class="tag">LEGO Harry Potter Collection</span>
+                <span class="tag">Gears of War (1-4)</span>
+                <span class="tag">Crash Team Racing Nitro-Fueled</span>
+                <span class="tag">Tools Up!</span>
+                <span class="tag">KeyWe</span>
+                <span class="tag">Tiki Brawl</span>
+                <span class="tag">Screencheat</span>
+                <span class="tag">Pummel Party</span>
+                <span class="tag">Rubber Bandits</span>
+                <span class="tag">Bunny Hill</span>
+                <span class="tag">Guacamelee! 1 &amp; 2</span>
+                <span class="tag">Streets of Rage 4</span>
+                <span class="tag">Portal 2</span>
+                <span class="tag">Sackboy: A Big Adventure</span>
+                <span class="tag">Sonic &amp; All-Stars Racing Transformed</span>
+                <span class="tag">Split Fiction</span>
+                <span class="tag">EA SPORTS FC 26</span>
+                <span class="tag">Portal Knights</span>
+                <span class="tag">Don't Starve Together</span>
+            </div>
+        </section>
+
+        <!-- Tools Section -->
+        <section id="tools" class="section">
+            <h2>Tools to Enable Split-Screen</h2>
+            <p>Many games don't have built-in split-screen. These tools let you create it yourself by running multiple game instances.</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tool</th>
+                        <th>Description</th>
+                        <th>Best For</th>
+                        <th>Link / Info</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Nucleus Co-op</strong></td>
+                        <td>Free, open-source. Launches multiple instances, handles input separation, window management. Community handlers for 800+ games.</td>
+                        <td>Most popular games (GTA IV, Skyrim, No Man's Sky, etc.)</td>
+                        <td><a href="https://nucleus-coop.github.io/" target="_blank">nucleus-coop.github.io</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>SplitScreen.Me</strong></td>
+                        <td>Modern interface for Nucleus Co-op handlers. Easy game selection and setup.</td>
+                        <td>Users wanting simple experience</td>
+                        <td><a href="https://www.splitscreen.me/" target="_blank">splitscreen.me</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Universal Split Screen</strong></td>
+                        <td>Input redirection tool. Great for keyboard/mouse/controller separation.</td>
+                        <td>Games with limited support</td>
+                        <td><a href="https://universalsplitscreen.github.io/" target="_blank">universalsplitscreen.github.io</a></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="card" style="margin-top: 2rem;">
+                <h3>Popular Games Enhanced by These Tools</h3>
+                <ul>
+                    <li>Grand Theft Auto IV / V (story mode)</li>
+                    <li>The Elder Scrolls V: Skyrim</li>
+                    <li>Borderlands 2 / 3</li>
+                    <li>State of Decay 2</li>
+                    <li>No Man's Sky</li>
+                    <li>Left 4 Dead 2</li>
+                    <li>Counter-Strike / Team Fortress 2 (with mods)</li>
+                    <li>Many more via community handlers</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Popular Picks -->
+        <section id="popular" class="section">
+            <h2>Top Recommendations by Genre</h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>Action / Adventure</h3>
+                    <ul>
+                        <li>It Takes Two</li>
+                        <li>A Way Out</li>
+                        <li>Borderlands Series</li>
+                        <li>Helldivers (1 &amp; 2)</li>
+                        <li>Broforce</li>
+                        <li>Gears of War (1-4)</li>
+                        <li>Castle Crashers</li>
+                        <li>LEGO Games Series</li>
+                        <li>Streets of Rage 4</li>
+                        <li>Guacamelee! 1 &amp; 2</li>
+                        <li>Split Fiction</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Racing / Sports</h3>
+                    <ul>
+                        <li>Team Sonic Racing</li>
+                        <li>Horizon Chase Turbo</li>
+                        <li>Rocket League</li>
+                        <li>Crash Team Racing Nitro-Fueled</li>
+                        <li>Sonic &amp; All-Stars Racing Transformed</li>
+                        <li>EA SPORTS FC 26</li>
+                        <li>Wreckfest (via tools)</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Survival / Sandbox</h3>
+                    <ul>
+                        <li>Project Zomboid</li>
+                        <li>Stardew Valley</li>
+                        <li>Minecraft</li>
+                        <li>Don't Starve Together</li>
+                        <li>Terraria</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Party / Casual</h3>
+                    <ul>
+                        <li>PlateUp!</li>
+                        <li>Overcooked! All You Can Eat</li>
+                        <li>Human Fall Flat</li>
+                        <li>Moving Out 1 &amp; 2</li>
+                        <li>Biped</li>
+                        <li>Jackbox Party Packs</li>
+                        <li>Pummel Party</li>
+                        <li>Gang Beasts</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Puzzle / Strategy</h3>
+                    <ul>
+                        <li>Unravel Two</li>
+                        <li>Trine Series</li>
+                        <li>Unrailed!</li>
+                        <li>KeyWe</li>
+                        <li>Tools Up!</li>
+                        <li>Divinity: Original Sin 2</li>
+                        <li>Portal 2</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Competitive / Arena</h3>
+                    <ul>
+                        <li>Boomerang Fu</li>
+                        <li>SpeedRunners</li>
+                        <li>Lethal League Blaze</li>
+                        <li>Ultimate Chicken Horse</li>
+                        <li>Duck Game</li>
+                        <li>Screencheat</li>
+                        <li>Rubber Bandits</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Family / Kid-Friendly</h3>
+                    <ul>
+                        <li>LEGO Star Wars: The Skywalker Saga</li>
+                        <li>Rayman Legends</li>
+                        <li>Tiki Brawl</li>
+                        <li>Bunny Hill</li>
+                        <li>Cuphead (with patience!)</li>
+                        <li>Team Sonic Racing</li>
+                        <li>Horizon Chase Turbo</li>
+                        <li>Sackboy: A Big Adventure</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Run &amp; Gun / Shooters</h3>
+                    <ul>
+                        <li>Cuphead</li>
+                        <li>Left 4 Dead 2</li>
+                        <li>Resident Evil 5</li>
+                        <li>Borderlands 2 / 3</li>
+                        <li>Broforce</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips -->
+        <section id="tips" class="section">
+            <h2>Setup Tips &amp; Best Practices</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Hardware Recommendations</h3>
+                    <ul>
+                        <li>Strong CPU/GPU for multiple instances</li>
+                        <li>Multiple controllers (Xbox, PS, or generic)</li>
+                        <li>Big TV or monitor (or multi-monitor setup)</li>
+                        <li>Good cooling — split-screen is demanding</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Controller Setup</h3>
+                    <p>Use <strong>Steam Big Picture Mode</strong> or enable multiple controllers in game properties. Many games prefer two separate inputs (e.g., two gamepads or keyboard + pad). Tools like <strong>DS4Windows</strong> or Steam Input improve compatibility. Nucleus Co-op handles many natively. Wireless controllers work via Bluetooth or USB.</p>
+                </div>
+                <div class="card">
+                    <h3>Troubleshooting</h3>
+                    <ul>
+                        <li>Run tools as Administrator</li>
+                        <li>Disable fullscreen optimizations</li>
+                        <li>Check handler updates on splitscreen.me</li>
+                        <li>Verify game versions match</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources -->
+        <section id="resources" class="section">
+            <h2>Useful Resources</h2>
+            <ul style="font-size: 1.1rem; line-height: 2;">
+                <li><strong>Co-Optimus</strong> — Comprehensive co-op database: <a href="https://www.co-optimus.com/system/4/pc.html" target="_blank">co-optimus.com</a></li>
+                <li><strong>Steam Split Screen Tag</strong> — Browse native games: <a href="https://store.steampowered.com/category/Multi-player/Shared_Split_Screen_Co-op/" target="_blank">Steam Shared/Split Screen Co-op</a></li>
+                <li><strong>Nucleus Co-op Handlers Hub</strong> — Community support</li>
+                <li><strong>Steam Curator: With the Kids</strong> — Kid-friendly local co-op picks: <a href="https://store.steampowered.com/curator/28220276-With-the-Kids/" target="_blank">store.steampowered.com/curator/28220276</a></li>
+                <li><strong>Steam Curator: Local Couch Co-Op</strong> — Controller-friendly shared-screen games: <a href="https://store.steampowered.com/curator/25942983-Local-Couch-Co-Op/" target="_blank">store.steampowered.com/curator/25942983</a></li>
+                <li><strong>Reddit</strong>: r/localmultiplayergames, r/nucleuscoop, r/CoOpGaming</li>
+                <li><strong>SteamDB Shared/Split Screen Charts</strong> — Live player counts: <a href="https://steamdb.info/charts/?category=39" target="_blank">steamdb.info/charts/?category=39</a></li>
+            </ul>
+        </section>
+
+    </div>
+
+    <footer>
+        <p><strong>SplitScreen PC Hub</strong> — Built as a starting template • Easy to extend with more sections, images, filters, or JavaScript interactivity.</p>
+        <p style="margin-top: 1rem;">Add your own game database, embed YouTube trailers, or turn this into a full site with search.</p>
+        <p style="margin-top: 2rem; opacity: 0.7;">Last updated: 2026</p>
+    </footer>
+
+    <script>
+        // Simple smooth scrolling for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Future enhancement placeholder
+        console.log('%cSplitScreen PC Hub ready. Feel free to expand!', 'color: #00bfff; font-size: 14px;');
+    </script>
+</body>
+</html>
